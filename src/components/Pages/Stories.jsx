@@ -61,6 +61,12 @@ const StoriesPage = styled.div`
     color: #212529;
   }
 
+ // Trying to switch to our standard for hyperlinked text as default is yuck, but gets 
+ // mixed up with hyperlink for the navbar menu / can't see submenus.. 
+  // .a {                
+  //   font-weight: 600;
+  //   color: #00575c;
+  // }
   ul {
     margin-top: 0.5rem;
     margin-bottom: 0.5rem;
@@ -345,7 +351,7 @@ export default function Stories() {
                 description: 'A man recounts the difficult experience of witnessing his mother having a stroke, and the frustration of not being able to be by her side when she passed away, due to the overcrowding and strict visitation rules that were in place at hospitals during the pandemic.',
             },
         ],
-        'Champaign-Urbana': [
+        'Central Illinois': [
             {
                 id: 'HOFD24QogstIXDgTx_zQQ',
                 title: 'Sole Provider',
@@ -410,6 +416,8 @@ export default function Stories() {
     return (
         <StoriesPage>
             <NavBar light/>
+
+
             <Hero>
                 <Gutter h={20}/>
                 <Grid container spacing={2}>
@@ -433,27 +441,23 @@ export default function Stories() {
                         </p>
                     </Grid>
                     <Grid item xs={12} md={6}>
-
-                        <iframe width="90%" height="100%" src="https://www.youtube.com/embed/pjswdUvwbFE"
-                                title="Atlas Stories Overview" frameBorder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+                        <img src='/img/stories/covidstories.jpg' width = "90%" alt={''} /> 
 
                     </Grid>
-
-
                     <Gutter h={20}/>
-
-
                 </Grid>
-
-                <Gutter h={20}/>
             </Hero>
 
+{/*             <Grid  container spacing={7}>>
+                                <iframe width="100%" height="100%" src="https://www.youtube.com/embed/pjswdUvwbFE"
+                                title="Atlas Stories Overview" frameBorder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe> 
+            </Grid> */}
 
             <BreakQuestion>
                 <h3>
-                Stories by <b>Area</b>
+                On the Road
                 </h3>
                 <Arrow />
             </BreakQuestion>
@@ -461,18 +465,18 @@ export default function Stories() {
             {
                 Object.keys(showcaseStoryMap).map((keyName, keyIndex) => <div key={`section-${keyName}`}>
                     {keyIndex > 0 && <Divider></Divider>}
-
                     <UseCasesContainer>
                         <UseCases>
-                            <Grid container spacing={5}>
-                                <Grid item xs={12} md={8}>
+                            <Grid container spacing={7}>
+                                <Grid item xs={12} md={12}>
                                     <SectionHeader>
                                         {
                                             keyName !== 'Geography'
-                                                ? <>Stories from {keyName}</>
-                                                : <>Other Stories</>
+                                                ? <>In {keyName}</>
+                                                : <>Geographer Stories</>
                                         }
-                                    </SectionHeader>
+                                    </SectionHeader>                                   
+
                                 </Grid>
                             </Grid>
 
