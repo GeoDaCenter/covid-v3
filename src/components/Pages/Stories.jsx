@@ -5,10 +5,9 @@ import {
     Footer,
     Gutter,
 } from "../../components";
-import {Grid, Box, Modal, SvgIcon} from "@mui/material";
-import {useStories} from "../../hooks/useStories";
+import {Grid, Box, Modal} from "@mui/material";
+//import {useStories} from "../../hooks/useStories";
 import {StoryContainer} from "../Stories/StoryContainer";
-import OndemandVideoIcon from '@mui/icons-material/OndemandVideo';
 import colors from "../../config/colors";
 
 
@@ -49,7 +48,7 @@ const StoriesPage = styled.div`
 
   hr {
     max-width: 1140px;
-    margin: 6em auto;
+    margin: 1em auto;
     border: 0;
     border-top: 1px solid ${colors.skyblue};
   }
@@ -229,7 +228,7 @@ const Arrow = styled.div`
 const UseCasesContainer = styled.div`
   background: white;
   width: 100%;
-  padding: 40px 20px;
+  padding: 40px 0;
   //padding-top: 40px;
 `;
 const UseCases = styled.div`
@@ -264,21 +263,26 @@ const UseCases = styled.div`
 
 // Default styling for body>hr is a dark gray background
 const WhiteBody = styled.div`
-  background: #ffffff !important;
-  padding: 1em 0;
-  margin: 0 auto;
+  background-color: #ffffff !important;
+    padding: 1em 0;
+
+    margin: 0 auto;
 `;
 
 const Divider = () => {
     return (<WhiteBody>
-        <hr/>
+        <hr style={{ padding: '0 1rem'}} />
     </WhiteBody>)
 }
 
 const SectionHeader = styled.h1`
   max-width: 30vw !important;
   word-break: break-word;
-  padding-bottom: 2rem;
+  padding-bottom: 1rem;
+`;
+
+const SectionSubheader = styled.p`
+  padding-bottom: 1rem;
 `;
 
 const CenteredGrid = styled(Grid)`
@@ -306,16 +310,22 @@ const CenteredGrid = styled(Grid)`
   }
 `;
 
+const StyledLink = styled.a`
+    color: #00575c;
+    font-weight: 600;
+    text-decoration: underline;
+`;
+
 export default function Stories() {
-    const [filters, /* setFilters */] = useState([]);
+    // const [filters, /* setFilters */] = useState([]);
     const [activeStory, setActiveStory] = useState({});
-    const {
-        // stories,
-        // counts,
-        // relatedStories
-    } = useStories({
-        filters,
-    });
+    // const {
+    //     // stories,
+    //     // counts,
+    //     // relatedStories
+    // } = useStories({
+    //     filters,
+    // });
 
     // Data model for Stories page
     const showcaseStoryMap = {
@@ -441,18 +451,18 @@ export default function Stories() {
                         </p>
                     </Grid>
                     <Grid item xs={12} md={6}>
-                        <img src='/img/stories/covidstories.jpg' width = "90%" alt={''} /> 
+                        <img src='/img/stories/covidstories.jpg' width="90%" alt={''} />
 
                     </Grid>
                     <Gutter h={20}/>
                 </Grid>
             </Hero>
 
-{/*             <Grid  container spacing={7}>>
+{/*             <Grid  container spacing={7}>
                                 <iframe width="100%" height="100%" src="https://www.youtube.com/embed/pjswdUvwbFE"
                                 title="Atlas Stories Overview" frameBorder="0"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe> 
+                                referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
             </Grid> */}
 
             <BreakQuestion>
@@ -467,7 +477,7 @@ export default function Stories() {
                     {keyIndex > 0 && <Divider></Divider>}
                     <UseCasesContainer>
                         <UseCases>
-                            <Grid container spacing={7}>
+                            <Grid container style={{ padding: '0 1rem'}}>
                                 <Grid item xs={12} md={12}>
                                     <SectionHeader>
                                         {
@@ -475,13 +485,23 @@ export default function Stories() {
                                                 ? <>In {keyName}</>
                                                 : <>Geographer Stories</>
                                         }
-                                    </SectionHeader>                                   
+                                    </SectionHeader>
 
                                 </Grid>
                             </Grid>
 
+                          { keyName === 'Geography' ? <Grid container style={{ padding: '0 1rem', zIndex: 100 }}>
+                              <Grid item xs={12}>
+                                <SectionSubheader>
+                                  To see more Stories{keyName === 'Geography' ? '' : ` in ${keyName}`}, check out the
+                                  <StyledLink href='/archive' style={{ marginLeft: '0.25rem' }}>Stories Archive</StyledLink>.
+                                </SectionSubheader>
+                              </Grid>
+                            </Grid> : <></>
+                          }
+
                             {showcaseStoryMap[keyName].map((story) =>
-                                <Grid container spacing={5} style={{ padding: '1rem'}}>
+                                <Grid key={`use-case-stories-${keyName}-${keyIndex}-${story.id}`} container spacing={4} style={{ padding: '1rem'}}>
                                     <Grid item xs={12} md={4}>
                                         <a href={`/story/${story.id}`} target={'_blank'} rel='noreferrer noopener'>
                                             <img src={story.image} alt={''} />
@@ -489,7 +509,7 @@ export default function Stories() {
                                     </Grid>
 
                                     <CenteredGrid item xs={12} md={8}>
-                                        <h2><a href={`/story/${story.id}`} target='_blank' rel='noreferrer noopener'>{story.title}</a></h2>
+                                        <h2><StyledLink href={`/story/${story.id}`} target='_blank' rel='noreferrer noopener'>{story.title}</StyledLink></h2>
                                         <p>{story.description}</p>
                                     </CenteredGrid>
                                 </Grid>

@@ -512,7 +512,7 @@ function NavBar({light, pageDropDowns=defaultDropDowns}) {
               <p>Pages</p>
               {pageDropDowns[currentDropdown].map((entry) => (
                 <PageSection key={entry.header}>
-                  <a href={entry.link} target={entry.external ? '_blank' : ""}>
+                  <a href={entry.link} rel={'noopener noreferrer'} target={entry.external ? '_blank' : ""}>
                     {entry.header}{entry.external && ' ↗'}
                     <span>❱</span>
                   </a>
@@ -531,11 +531,11 @@ function NavBar({light, pageDropDowns=defaultDropDowns}) {
         <SuperDropdown light={light}>
           {pageDropDowns[currentDropdown].map((entry) => (
             <PageSection key={entry.header}>
-              <a href={entry.link} target={entry.external ? '_blank' : ""}>
+              <a href={entry.link} rel={'noopener noreferrer'} target={entry.external ? '_blank' : ""}>
                 {entry.header}{entry.external && ' ↗'}
                 <span>❱</span>
               </a>
-              <p>{entry.desc}</p>
+              <p style={{ color: '#ffffff', fontSize: '13px', lineHeight: 'initial' }}>{entry.desc}</p>
             </PageSection>
           ))}
         </SuperDropdown>
