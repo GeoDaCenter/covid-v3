@@ -478,7 +478,7 @@ export default function Stories() {
                     <UseCasesContainer>
                         <UseCases>
                             <Grid container style={{ padding: '0 1rem'}}>
-                                <Grid item xs={12} md={12}>
+                                <Grid item xs={12}>
                                     <SectionHeader>
                                         {
                                             keyName !== 'Geography'
