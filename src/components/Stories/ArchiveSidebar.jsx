@@ -5,7 +5,6 @@ import { Button, Grid, Typography } from '@mui/material'
 import colors from '../../config/colors'
 
 const sortByValue = ([_a, a], [_b, b]) => b - a
-const containsProperties = ['tags', 'state']
 const SidebarContainer = styled(Grid)`
     /* max-height: 80vh;
     overflow-y:auto;
@@ -16,12 +15,12 @@ const SidebarContainer = styled(Grid)`
             width: .5rem;
         }
 
-        /* Track */
+        // Track
         ::-webkit-scrollbar-track {
             background: #eee;
         }
 
-        /* Handle */
+        // Handle
         ::-webkit-scrollbar-thumb {
             background: url("${process.env.PUBLIC_URL}/icons/grip.png"), #ccc;
             background-position: center center;
@@ -30,7 +29,7 @@ const SidebarContainer = styled(Grid)`
             transition: 125ms all;
         }
 
-        /* Handle on hover */
+        // Handle on hover
         ::-webkit-scrollbar-thumb:hover {
             background: url("${process.env.PUBLIC_URL}/icons/grip.png"), #aaa;
             background-position: center center;
@@ -146,30 +145,7 @@ function FilterRow({ property, value, count, handleFilter, filters }) {
  *   React.useState (prevValues: Object[]) => void
  * @component
  */
-function ArchiveSidebar({ counts, filters, setFilters }) {
-    const handleFilter = ({ property, value }) => {
-        setFilters((filters) => {
-            const prevIndex = filters.findIndex(
-                (f) => f.property === property && f.value === value
-            )
-            if (prevIndex !== -1) {
-                return filters
-                    .slice(0, prevIndex)
-                    .concat(filters.slice(prevIndex + 1))
-            } else {
-                return [
-                    ...filters,
-                    {
-                        property,
-                        value,
-                        operation: containsProperties.includes(property)
-                            ? 'contains'
-                            : 'match',
-                    },
-                ]
-            }
-        })
-    }
+function ArchiveSidebar({ counts, filters, handleFilter }) {
     return (
         <SidebarContainer item xs={12} md={3}>
             {Object.entries(counts).map(([title, values], i) => (

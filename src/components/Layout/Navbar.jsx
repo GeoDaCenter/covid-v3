@@ -275,10 +275,10 @@ const NavHamburger = styled.button`
 `
 /**
  * @typedef {Object} DropdownEntry
- * 
+ *
  * An entry in for dropdown sub-links
- * 
- * @property {string} header - Title for dropdown 
+ *
+ * @property {string} header - Title for dropdown
  * @property {string} desc - Dropdown description
  * @property {string} link - Link for dropdown
  */
@@ -365,6 +365,11 @@ const defaultDropDowns = {
   ],
   STORIES: [
     {
+      header: 'Overview',
+      desc: 'Read the latest from the Stories Showcase',
+      link: '/stories',
+    },
+    {
       header: 'Explore Map',
       desc: 'View stories from across the country on the Atlas map.',
       link: '/map',
@@ -395,14 +400,14 @@ const defaultDropDowns = {
 }
 
 /**
- * 
+ *
  * @component
  * @category Components/Layout
- * 
- * @param {Object} props 
+ *
+ * @param {Object} props
  * @param {string} props.light - Page theme light or dark
  * @param {DropdownContent} pageDropDowns - Object of dropdowns to render, defaults to defaultDropDowns in src/Components/Layout/Nav.jsx
- * @example 
+ * @example
  * function MyComponent(){
  *  return(
  *   <Nav light />
@@ -507,7 +512,7 @@ function NavBar({light, pageDropDowns=defaultDropDowns}) {
               <p>Pages</p>
               {pageDropDowns[currentDropdown].map((entry) => (
                 <PageSection key={entry.header}>
-                  <a href={entry.link} target={entry.external ? '_blank' : ""}>
+                  <a href={entry.link} rel={'noopener noreferrer'} target={entry.external ? '_blank' : ""}>
                     {entry.header}{entry.external && ' ↗'}
                     <span>❱</span>
                   </a>
@@ -526,11 +531,11 @@ function NavBar({light, pageDropDowns=defaultDropDowns}) {
         <SuperDropdown light={light}>
           {pageDropDowns[currentDropdown].map((entry) => (
             <PageSection key={entry.header}>
-              <a href={entry.link} target={entry.external ? '_blank' : ""}>
+              <a href={entry.link} rel={'noopener noreferrer'} target={entry.external ? '_blank' : ""}>
                 {entry.header}{entry.external && ' ↗'}
                 <span>❱</span>
               </a>
-              <p>{entry.desc}</p>
+              <p style={{ color: '#ffffff', fontSize: '13px', lineHeight: 'initial' }}>{entry.desc}</p>
             </PageSection>
           ))}
         </SuperDropdown>
